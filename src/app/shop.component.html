@@ -1,0 +1,79 @@
+<form #shopForm="ngForm" (ngSubmit)="saveShop(shopForm)">
+
+  <input
+    name="name"
+    [(ngModel)]="shop.name"
+    placeholder="Shop Name"
+    required
+  >
+
+  <input
+    name="ownerName"
+    [(ngModel)]="shop.ownerName"
+    placeholder="Owner Name"
+    required
+  >
+
+  <input
+    name="phoneNumber"
+    [(ngModel)]="shop.phoneNumber"
+    placeholder="Phone Number"
+    required
+  >
+
+  <input
+    name="email"
+    [(ngModel)]="shop.email"
+    placeholder="Email"
+  >
+
+  <input
+    name="address"
+    [(ngModel)]="shop.address"
+    placeholder="Address"
+  >
+
+  <button type="submit">
+    {{ isEditMode ? 'Update' : 'Add' }}
+  </button>
+
+  <button
+    type="button"
+    *ngIf="isEditMode"
+    (click)="resetForm(shopForm)">
+    Cancel
+  </button>
+
+</form>
+
+<hr>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Name</th>
+    <th>Owner</th>
+    <th>Phone</th>
+    <th>Email</th>
+    <th>Address</th>
+    <th>Created At</th>
+    <th>Updated At</th>
+    <th>Edit</th>
+    <th>Delete</th>
+  </tr>
+
+  <tr *ngFor="let shop of shops">
+    <td>{{ shop.name }}</td>
+    <td>{{ shop.ownerName }}</td>
+    <td>{{ shop.phoneNumber }}</td>
+    <td>{{ shop.email }}</td>
+    <td>{{ shop.address }}</td>
+    <td>{{ shop.createdAt | date:'medium' }}</td>
+    <td>{{ shop.updatedAt | date:'medium' }}</td>
+    <td>
+      <button (click)="editShop(shop, shopForm)">Edit</button>
+   </td>
+    <td>
+      <button (click)="deleteShop(shop.id)">Delete</button>
+    </td>
+  </tr>
+</table>
